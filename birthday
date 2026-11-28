@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Magical Birthday Story ❤️</title>
+
+  <!-- Luxury Editorial, Handwritten Script & Clean UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ROYAL ENCHANTED ROSEWOOD, CHAMPAGNE & CANDLELIGHT PALETTE
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #120609;
+      --bg-mahogany: #240b12;
+      --bg-burgundy: #3d111d;
+      --champagne: #f7e7ce;
+      --gold-luxe: #e6be8a;
+      --gold-bright: #ffe599;
+      --rose-petal: #ff8fa3;
+      --rose-crimson: #d9386a;
+      --parchment-light: #fdf6ec;
+      --parchment-dark: #f3e4d0;
+      --ink-wine: #3b0d19;
+
+      --font-display: 'Cinzel Decorative', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-ui: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--champagne);
+      font-family: var(--font-ui);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       CINEMATIC BACKDROP, BOKEH ORBS & PARTICLE CANVAS
+       ========================================================================== */
+    .velvet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(230, 190, 138, 0.16) 0%, transparent 60%),
+        radial-gradient(circle at 15% 85%, rgba(217, 56, 106, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 25%, rgba(138, 28, 60, 0.3) 0%, transparent 55%),
+        linear-gradient(170deg, #1b070d 0%, #0d0306 100%);
+      pointer-events: none;
+    }
+
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.25;
+      animation: driftOrb 16s infinite alternate ease-in-out;
+    }
+
+    .bokeh-orb:nth-child(1) { width: 220px; height: 220px; background: #ff758f; top: 8%; left: -5%; }
+    .bokeh-orb:nth-child(2) { width: 260px; height: 260px; background: #e6be8a; bottom: 10%; right: -8%; animation-delay: -5s; }
+    .bokeh-orb:nth-child(3) { width: 180px; height: 180px; background: #c9184a; top: 48%; left: 60%; animation-delay: -9s; }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(24px, -28px) scale(1.12); }
+    }
+
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       CHAPTER PROGRESS STEPPER (NEW FORMAT NAVIGATION HEADER)
+       ========================================================================== */
+    .chapter-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(24, 7, 12, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(230, 190, 138, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .chapter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(230, 190, 138, 0.25);
+      transition: all 0.4s ease;
+    }
+
+    .chapter-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-petal), var(--gold-bright));
+      box-shadow: 0 0 10px rgba(255, 229, 153, 0.7);
+    }
+
+    .chapter-dot.done {
+      background: var(--gold-luxe);
+    }
+
+    /* ==========================================================================
+       VIEWPORT STAGE & STORY CHAPTER TRANSITIONS
+       ========================================================================== */
+    .story-viewport {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .chapter {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 18px 34px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      filter: blur(8px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s ease,
+        visibility 0.9s;
+    }
+
+    .chapter.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      filter: blur(0px);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       ROYAL ARCHED FRAME (COMPLETELY NEW CARD ARCHITECTURE)
+       ========================================================================== */
+    .royal-arch {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(175deg, rgba(48, 13, 23, 0.86) 0%, rgba(22, 6, 11, 0.92) 100%);
+      border: 1.5px solid rgba(230, 190, 138, 0.42);
+      border-radius: 220px 220px 28px 28px;
+      padding: 58px 28px 36px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        inset 0 0 32px rgba(230, 190, 138, 0.1);
+    }
+
+    .royal-arch::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(230, 190, 138, 0.25);
+      border-radius: 212px 212px 22px 22px;
+      pointer-events: none;
+    }
+
+    .crest-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 229, 153, 0.2), rgba(217, 56, 106, 0.25));
+      border: 1px solid var(--gold-luxe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 0 25px rgba(230, 190, 138, 0.35);
+      animation: floatGentle 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGentle {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+
+    .script-hero {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 10vw, 4.3rem);
+      color: var(--gold-bright);
+      text-shadow: 0 4px 24px rgba(230, 190, 138, 0.45);
+      line-height: 1.12;
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .editorial-title {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 600;
+      color: var(--champagne);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .story-copy {
+      font-size: clamp(0.96rem, 3.6vw, 1.06rem);
+      color: rgba(247, 231, 206, 0.88);
+      line-height: 1.68;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .gold-accent {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       LUXURY GOLD-RIMMED BUTTONS
+       ========================================================================== */
+    .btn-royal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 26px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #b82952 0%, #7a1432 100%);
+      color: #fffaf2;
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(184, 41, 82, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(230, 190, 138, 0.35);
+      border-color: #fff;
+    }
+
+    .btn-royal:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(230, 190, 138, 0.45);
+      background: rgba(230, 190, 138, 0.08);
+      color: var(--gold-bright);
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* ==========================================================================
+       CHAPTER 2: ROYAL CANDLELIT CAKE STAGE
+       ========================================================================== */
+    .cake-sanctuary {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cake-pedestal-stage {
+      position: relative;
+      width: 290px;
+      height: 280px;
+      margin: 12px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Warm Radial Aura Around Flame */
+    .flame-aura {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 102, 0.45) 0%, rgba(255, 117, 143, 0.14) 50%, transparent 72%);
+      pointer-events: none;
+      animation: auraPulse 2.2s infinite alternate ease-in-out;
+      transition: opacity 0.6s ease;
+    }
+
+    .flame-aura.off {
+      opacity: 0 !important;
+    }
+
+    @keyframes auraPulse {
+      0% { transform: translateX(-50%) scale(0.9); opacity: 0.75; }
+      100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    }
+
+    .candle-unit {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -6px;
+    }
+
+    .flame-holder {
+      position: relative;
+      width: 30px;
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: bottom center;
+    }
+
+    .real-flame {
+      width: 18px;
+      height: 40px;
+      background: radial-gradient(ellipse at 50% 82%, #ffffff 0%, #fff3b0 32%, #ff9f1c 75%, #e63946 100%);
+      border-radius: 50% 50% 35% 35% / 68% 68% 32% 32%;
+      box-shadow: 0 0 20px #ff9f1c, 0 0 40px #ffd166;
+      transform-origin: bottom center;
+      animation: flameDance 1.3s infinite alternate ease-in-out;
+    }
+
+    .real-flame-core {
+      position: absolute;
+      bottom: 4px;
+      width: 8px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    @keyframes flameDance {
+      0% { transform: scale(1, 1) rotate(-2deg); }
+      50% { transform: scale(0.95, 1.05) rotate(2deg); }
+      100% { transform: scale(1.03, 0.97) rotate(-1deg); }
+    }
+
+    /* First Blow Tease Bend */
+    .flame-holder.blowing-tease {
+      animation: teaseBend 1.6s ease-in-out forwards;
+    }
+    .flame-holder.blowing-tease .real-flame {
+      animation: panicFlicker 0.1s infinite alternate;
+    }
+
+    @keyframes teaseBend {
+      0% { transform: rotate(0deg) scaleY(1); }
+      25% { transform: rotate(62deg) scaleY(0.6) skewX(20deg); }
+      55% { transform: rotate(70deg) scaleY(0.5) skewX(25deg); }
+      80% { transform: rotate(-16deg) scaleY(0.92); }
+      100% { transform: rotate(0deg) scaleY(1); }
+    }
+
+    @keyframes panicFlicker {
+      0% { opacity: 0.4; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Second Blow Final Extinguish */
+    .flame-holder.blown-out {
+      animation: extinguishOut 0.55s ease-out forwards;
+    }
+
+    @keyframes extinguishOut {
+      0% { transform: rotate(0deg) scale(1); opacity: 1; }
+      50% { transform: rotate(76deg) scale(0.4); opacity: 0.65; }
+      100% { transform: rotate(88deg) scale(0); opacity: 0; }
+    }
+
+    /* Rising Smoke */
+    .smoke-trail {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .wisp {
+      position: absolute;
+      bottom: 0;
+      left: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 240, 235, 0.8) 0%, rgba(245, 240, 235, 0) 70%);
+      opacity: 0;
+    }
+
+    .wisp.rise {
+      animation: wispUp 2.8s ease-out forwards;
+    }
+    .wisp.rise:nth-child(2) { animation-delay: 0.25s; left: -2px; }
+    .wisp.rise:nth-child(3) { animation-delay: 0.5s; left: -12px; }
+    .wisp.rise:nth-child(4) { animation-delay: 0.75s; left: 3px; }
+
+    @keyframes wispUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      20% { opacity: 0.8; }
+      100% { opacity: 0; transform: translateY(-95px) scale(2.8) translateX(16px); }
+    }
+
+    .wick-stem {
+      width: 3px;
+      height: 9px;
+      background: #24140e;
+    }
+
+    .gold-candle-stick {
+      width: 15px;
+      height: 52px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #b8860b, #ffe599, #d4af37);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+    }
+
+    /* Two-Tier Royal Velvet & Rose Gold Cake */
+    .tier-upper {
+      position: relative;
+      z-index: 12;
+      width: 184px;
+      height: 66px;
+      background: linear-gradient(180deg, #fdf6ec 0%, #f5d0c5 100%);
+      border-radius: 18px 18px 6px 6px;
+      box-shadow: inset 0 5px 10px #fff, 0 6px 16px rgba(0,0,0,0.45);
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+    }
+
+    .berry-crown {
+      position: absolute;
+      top: -13px;
+      width: 92%;
+      display: flex;
+      justify-content: space-around;
+      font-size: 16px;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+    }
+
+    .tier-lower {
+      position: relative;
+      z-index: 10;
+      width: 254px;
+      height: 92px;
+      margin-top: -3px;
+      background: linear-gradient(180deg, #8c1d40 0%, #4a0a1e 100%);
+      border-radius: 14px 14px 10px 10px;
+      border-top: 3px solid var(--gold-bright);
+      border-bottom: 3px solid var(--gold-bright);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.65), inset 0 0 18px rgba(255, 229, 153, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+    }
+
+    .cake-gold-plaque {
+      background: rgba(24, 5, 11, 0.55);
+      border: 1px solid rgba(255, 229, 153, 0.55);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      line-height: 1.12;
+      max-width: 224px;
+      word-wrap: break-word;
+    }
+
+    .royal-tray {
+      width: 282px;
+      height: 12px;
+      background: linear-gradient(90deg, #8c6239, #ffe599, #d4af37, #ffe599, #8c6239);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    }
+
+    /* Breath Meter */
+    .breath-sensor-card {
+      width: 100%;
+      max-width: 340px;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(34, 9, 16, 0.8);
+      border: 1px solid rgba(230, 190, 138, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .breath-sensor-card.active {
+      display: flex;
+    }
+
+    .sensor-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .sensor-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose-petal), var(--gold-bright));
+      transition: width 0.08s linear;
+    }
+
+    .hint-badge {
+      font-size: 0.83rem;
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       CHAPTER 3: INTERACTIVE WAX-SEALED LOVE ENVELOPE & PARCHMENT LETTER
+       ========================================================================== */
+    .envelope-stage {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sealed-envelope {
+      width: 100%;
+      max-width: 360px;
+      height: 230px;
+      background: linear-gradient(145deg, #591326 0%, #330814 100%);
+      border: 1.5px solid var(--gold-luxe);
+      border-radius: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .sealed-envelope:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 26px 60px rgba(230, 190, 138, 0.25);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(180deg, #731932 0%, #470c1d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid var(--gold-luxe);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 5;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e63946, #800f2f);
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      animation: pulseSeal 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .parchment-scroll {
+      display: none;
+      width: 100%;
+      background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-dark) 100%);
+      color: var(--ink-wine);
+      border: 2px solid var(--gold-luxe);
+      border-radius: 22px;
+      padding: 34px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      text-align: left;
+      animation: unfoldScroll 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .parchment-scroll.opened {
+      display: block;
+    }
+
+    @keyframes unfoldScroll {
+      from { opacity: 0; transform: translateY(24px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-line {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.18rem, 4.2vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.72;
+      margin-bottom: 18px;
+      color: var(--ink-wine);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .letter-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       CHAPTER 4: INTERACTIVE MEMORY CAROUSEL / STORYBOOK SHOWCASE
+       ========================================================================== */
+    .memory-showcase {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .carousel-frame {
+      width: 100%;
+      background: linear-gradient(165deg, rgba(48, 13, 23, 0.9), rgba(20, 5, 10, 0.95));
+      border: 1.5px solid var(--gold-luxe);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      margin: 14px 0 18px;
+      position: relative;
+    }
+
+    .photo-stage {
+      width: 100%;
+      height: 310px;
+      background: #0d0306;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border: 1px solid rgba(230, 190, 138, 0.25);
+    }
+
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .carousel-caption {
+      font-family: var(--font-editorial);
+      font-size: 1.24rem;
+      font-style: italic;
+      color: var(--gold-bright);
+      margin-top: 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .nav-circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-luxe);
+      background: rgba(230, 190, 138, 0.12);
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .nav-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .thumb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(230, 190, 138, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .thumb-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
+
+    /* ==========================================================================
+       CHAPTER 5: ROYAL FINALE
+       ========================================================================== */
+    .finale-box {
+      width: 100%;
+      max-width: 500px;
+      background: radial-gradient(circle at top, rgba(74, 18, 34, 0.92), rgba(18, 4, 8, 0.96));
+      border: 2px solid var(--gold-bright);
+      border-radius: 30px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 0 55px rgba(230, 190, 138, 0.25), 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .secret-note {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(230, 190, 138, 0.12);
+      border: 1px solid var(--gold-bright);
+      display: none;
+      animation: unfoldScroll 0.7s ease forwards;
+    }
+
+    .secret-note.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODALS (MIC PERMISSION, TEASE POPUP, LIGHTBOX)
+       ========================================================================== */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 2, 5, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .overlay-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dialog-box {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(160deg, #3b0d1b 0%, #1c050c 100%);
+      border: 1.5px solid var(--gold-luxe);
+      border-radius: 26px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      transform: scale(0.92);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .overlay-modal.open .dialog-box {
+      transform: scale(1);
+    }
+
+    .tease-dialog {
+      background: linear-gradient(145deg, #6e1430 0%, #3b0918 100%);
+      border: 2px solid var(--rose-petal);
+      animation: playfulWiggle 0.55s ease;
+    }
+
+    @keyframes playfulWiggle {
+      0% { transform: scale(0.7) rotate(-4deg); }
+      50% { transform: scale(1.05) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .lightbox-photo {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-luxe);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 400px) {
+      .royal-arch {
+        padding: 46px 20px 28px;
+        border-radius: 170px 170px 24px 24px;
+      }
+      .photo-stage {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Atmosphere -->
+  <div class="velvet-backdrop"></div>
+  <div class="bokeh-layer" aria-hidden="true">
+    <div class="bokeh-orb"></div>
+    <div class="bokeh-orb"></div>
+    <div class="bokeh-orb"></div>
+  </div>
+  <canvas id="magic-canvas"></canvas>
+
+  <!-- Chapter Progress Stepper -->
+  <nav class="chapter-bar" aria-label="Story Progress">
+    <span class="chapter-dot active" data-step="0"></span>
+    <span class="chapter-dot" data-step="1"></span>
+    <span class="chapter-dot" data-step="2"></span>
+    <span class="chapter-dot" data-step="3"></span>
+    <span class="chapter-dot" data-step="4"></span>
+  </nav>
+
+  <main class="story-viewport">
+
+    <!-- ======================================================================
+         CHAPTER 1: ROYAL ARCHED WELCOME
+         ====================================================================== -->
+    <section id="chapter-welcome" class="chapter active">
+      <div class="royal-arch">
+        <div class="crest-emblem">👑</div>
+        <h1 class="script-hero">Heyyy <span class="js-her-name"></span>... ❤️</h1>
+        <h2 class="editorial-title">Ek chhota sa surprise hai tumhare liye...</h2>
+        <p class="story-copy">
+          Aaj ka din sirf tumhara hai, toh socha ise thoda special banaya jaaye!
+        </p>
+        <button id="btn-begin" class="btn-royal">Chalo Surprise Dekhte Hain ❤️</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 2: CANDLELIT WISH & REAL BLOWING
+         ====================================================================== -->
+    <section id="chapter-cake" class="chapter">
+      <div class="cake-sanctuary">
+        <h2 id="cake-title" class="editorial-title" style="margin-bottom: 4px;">
+          Madam, Happiest birthday to you 😘 ❤️
+        </h2>
+        <p id="cake-subtitle" class="story-copy" style="margin-bottom: 6px;">
+          Par pehle candle toh bujhao!
+        </p>
+
+        <!-- Royal Velvet Cake -->
+        <div class="cake-pedestal-stage">
+          <div class="flame-aura" id="flame-aura"></div>
+
+          <div class="candle-unit">
+            <div class="smoke-trail" id="smoke-trail">
+              <div class="wisp"></div>
+              <div class="wisp"></div>
+              <div class="wisp"></div>
+              <div class="wisp"></div>
+            </div>
+            <div class="flame-holder" id="flame-holder">
+              <div class="real-flame"></div>
+              <div class="real-flame-core"></div>
+            </div>
+            <div class="wick-stem"></div>
+            <div class="gold-candle-stick"></div>
+          </div>
+
+          <div class="tier-upper">
+            <div class="berry-crown">
+              <span>🍓</span><span>🌹</span><span>✨</span><span>🌹</span><span>🍓</span>
+            </div>
+          </div>
+
+          <div class="tier-lower">
+            <div class="cake-gold-plaque">
+              Happy Birthday <span class="js-her-name"></span>
+            </div>
+          </div>
+
+          <div class="royal-tray"></div>
+        </div>
+
+        <!-- Live Breath Sensor -->
+        <div id="breath-sensor-card" class="breath-sensor-card">
+          <div style="font-size: 0.84rem; color: var(--champagne);">
+            🌬️ Mic ke paas pyaar se phoonk maaro...
+          </div>
+          <div class="sensor-bar-bg">
+            <div id="sensor-bar-fill" class="sensor-bar-fill"></div>
+          </div>
+          <div id="hint-badge" class="hint-badge">listening for your breath...</div>
+        </div>
+
+        <!-- Celebration Reveal -->
+        <div id="wish-granted-card" class="dialog-box" style="display: none; margin-top: 14px; max-width: 440px;">
+          <h2 class="editorial-title" style="color: var(--gold-bright);">
+            YAYYYYY!!! ❤️🎂<br>Happy Birthday <span class="js-her-name"></span>!!!
+          </h2>
+          <p class="story-copy">
+            Tumhari har wish poori ho...<br>
+            Aur tumhari zindagi hamesha khushiyon, pyaar aur muskurahaton se bhari rahe!
+          </p>
+          <button id="btn-to-envelope" class="btn-royal">Ab Aage Bhi Kuch Hai... ❤️</button>
+        </div>
+
+        <!-- Manual Fallback -->
+        <div id="fallback-box" style="display: none; margin-top: 12px; width: 100%; max-width: 320px;">
+          <p id="fallback-msg" style="font-size: 0.8rem; color: var(--rose-petal); margin-bottom: 8px;"></p>
+          <button id="btn-tap-blow" class="btn-outline-gold">Phoonk Maaro (Tap to Blow) 🌬️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 3: INTERACTIVE WAX-SEALED LOVE LETTER
+         ====================================================================== -->
+    <section id="chapter-letter" class="chapter">
+      <div class="envelope-stage">
+        <!-- Closed Envelope View -->
+        <div id="envelope-closed-view" style="width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <h2 class="script-hero" style="font-size: 2.8rem;">Tumhare Liye Ek Khat...</h2>
+          <p class="story-copy">Is royal seal par tap karke apna birthday letter kholo 💌</p>
+          <div id="sealed-envelope" class="sealed-envelope" role="button" tabindex="0" aria-label="Open Love Letter">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">❤️</div>
+            <p style="position: relative; z-index: 5; margin-top: 14px; font-family: var(--font-editorial); font-size: 1.15rem; color: var(--gold-bright);">
+              For <span class="js-her-name"></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Opened Parchment Letter -->
+        <div id="parchment-scroll" class="parchment-scroll">
+          <div style="text-align: center; border-bottom: 1px solid rgba(59, 13, 25, 0.2); padding-bottom: 12px; margin-bottom: 18px;">
+            <span style="font-family: var(--font-script); font-size: 2.3rem; color: #8c1d40;">Meri Jaan Ke Naam...</span>
+          </div>
+
+          <p class="letter-line">
+            <strong style="color: #9e1b44;" class="js-her-name"></strong>, aaj ka din mere liye bhi bahut khaas hai, kyunki aaj us insaan ka birthday hai jo meri zindagi mein bahut special hai. ❤️
+          </p>
+          <p class="letter-line">
+            Main bas itna chahta hoon ki tum hamesha khush raho, tumhari har chhoti-badi khwahish poori ho aur tumhare chehre ki ye pyaari si muskaan kabhi kam na ho.
+          </p>
+          <p class="letter-line">
+            Ho sakta hai main har baar apni feelings sahi se express na kar paun, lekin tum mere liye kitni special ho, ye shabdon mein batana aasaan nahi hai.
+          </p>
+          <p class="letter-line">
+            Thank you meri life mein hone ke liye.
+          </p>
+          <p class="letter-line">
+            Bas hamesha khush rehna... kyunki tumhari khushi mere liye bahut maayne rakhti hai. ❤️
+          </p>
+
+          <button id="btn-to-memories" class="btn-royal" style="margin-top: 12px;">Hamari Pyaari Yaadein 📸❤️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 4: STORYBOOK MEMORY CAROUSEL
+         ====================================================================== -->
+    <section id="chapter-gallery" class="chapter">
+      <div class="memory-showcase">
+        <h2 class="script-hero" style="font-size: 2.9rem; margin-bottom: 4px;">Khoobsurat Lamhe ❤️</h2>
+        <p class="story-copy" style="margin-bottom: 6px;">Har tasveer mein tumhari muskurahat sabse pyaari lagti hai ✨</p>
+
+        <div class="carousel-frame">
+          <div id="photo-stage" class="photo-stage" title="Tap to zoom">
+            <img id="carousel-img" src="" alt="Special Memory" />
+          </div>
+          <div id="carousel-caption" class="carousel-caption"></div>
+
+          <div class="carousel-controls">
+            <button id="btn-prev-photo" class="nav-circle-btn" aria-label="Previous Photo">❮</button>
+            <div id="thumb-strip" class="thumb-strip"></div>
+            <button id="btn-next-photo" class="nav-circle-btn" aria-label="Next Photo">❯</button>
+          </div>
+        </div>
+
+        <button id="btn-to-ending" class="btn-royal">Aakhiri Surprise Dekho ✨❤️</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 5: GRAND FINALE
+         ====================================================================== -->
+    <section id="chapter-finale" class="chapter">
+      <div class="finale-box">
+        <div style="font-size: 2.5rem; margin-bottom: 10px; letter-spacing: 8px;">🌹🎂✨</div>
+        <h1 class="editorial-title" style="color: var(--gold-bright); font-size: clamp(1.85rem, 6.2vw, 2.45rem);">
+          HAPPY BIRTHDAY <span class="js-her-name"></span> ❤️
+        </h1>
+        <p class="story-copy">
+          Khush raho, muskurati raho aur hamesha aise hi apni duniya ko khoobsurat banati raho.<br><br>
+          Tumhara aaj ka din bahut khoobsurat ho aur aane wala har din isse bhi zyada special ho.<br><br>
+          Dher saara pyaar tumhare liye... ❤️
+        </p>
+
+        <button id="btn-reveal-secret" class="btn-royal">Ek Aakhiri Baat Sunogi? ❤️</button>
+
+        <div id="secret-note" class="secret-note">
+          <p class="story-copy" style="color: #fff; margin-bottom: 0;">
+            Tum mere liye bahut special ho. Shayad main har baar keh nahi paata, lekin tumhari muskurahat mere din ko behtar bana deti hai.<br><br>
+            <strong style="color: var(--gold-bright);">Happy Birthday Once Again! ❤️</strong>
+          </p>
+        </div>
+
+        <div style="margin-top: 24px; font-family: var(--font-script); font-size: 2rem; color: var(--gold-luxe);">
+          Made With Love ❤️
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: MICROPHONE PERMISSION
+       ======================================================================== -->
+  <div id="modal-mic" class="overlay-modal" role="dialog" aria-modal="true">
+    <div class="dialog-box">
+      <div class="crest-emblem">🎙️</div>
+      <h2 class="editorial-title">Ab aayi hai ek chhoti si zimmedari... ❤️</h2>
+      <p class="story-copy">
+        Is candle ko tumhe apni ek pyaari si phoonk se bujhana hai!<br><br>
+        Tumhari phoonk capture karne ke liye microphone ki permission chahiye. De do na please... 🥹❤️
+      </p>
+      <button id="btn-allow-mic" class="btn-royal">OK ❤️</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: FIRST BLOW TEASING POPUP
+       ======================================================================== -->
+  <div id="modal-tease" class="overlay-modal" role="dialog" aria-modal="true">
+    <div class="dialog-box tease-dialog">
+      <div style="font-size: 1.9rem; margin-bottom: 10px;">😂❤️🤣💖</div>
+      <p class="story-copy" style="font-size: 1.15rem; font-weight: 500; color: #fff; margin-bottom: 0;">
+        Areyyyy <span class="gold-accent js-her-name"></span>!!! 😂❤️<br><br>
+        Thoda zor lagao baby...<br>
+        Khana nahi khayi ho kya? 😂<br>
+        Aise thodi bujhegi candle!
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: FULLSCREEN PHOTO ZOOM
+       ======================================================================== -->
+  <div id="modal-zoom" class="overlay-modal" role="dialog" aria-modal="true">
+    <div class="dialog-box" style="max-width: 500px; padding: 18px;">
+      <img id="zoom-img" class="lightbox-photo" src="" alt="Full Memory" />
+      <p id="zoom-caption" class="editorial-title" style="font-size: 1.25rem; margin-bottom: 12px;"></p>
+      <button id="btn-close-zoom" class="btn-outline-gold">Band Karein ❤️</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    /**
+     * CENTRALIZED CONFIGURATION
+     */
+    const CONFIG = {
+      herName: "Shreya",
+      photos: [
+        "https://imgh.in/host/5nam2w",
+        "https://imgh.in/host/f6wwry",
+        "https://imgh.in/host/ho4g1q",
+        "https://imgh.in/host/kr14yt"
+      ]
+    };
+
+    const MEMORY_CAPTIONS = [
+      "Tumhari muskurahat hi meri sabse badi khushi hai ❤️",
+      "Har pal tumhare saath ek khoobsurat kahani lagta hai ✨",
+      "Hamesha aise hi hasti aur chamakti raho meri jaan 🌹",
+      "Aaj aur hamesha... sirf tumhari khushi chahiye 💖"
+    ];
+
+    const FALLBACK_IMAGES = [
+      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const CHAPTER_ORDER = [
+      "chapter-welcome",
+      "chapter-cake",
+      "chapter-letter",
+      "chapter-gallery",
+      "chapter-finale"
+    ];
+
+    const STATE = {
+      blowAttempts: 0,
+      isProcessingBlow: false,
+      candleExtinguished: false,
+      micStream: null,
+      audioCtx: null,
+      analyser: null,
+      micAnimId: null,
+      lastBlowTime: 0,
+      sustainFrames: 0,
+      photoIndex: 0,
+      resolvedPhotos: []
+    };
+
+    /* 1. Populate Name Dynamically */
+    function applyHerName() {
+      document.querySelectorAll(".js-her-name").forEach(el => {
+        el.textContent = CONFIG.herName;
+      });
+      document.title = `Happy Birthday ${CONFIG.herName} ❤️`;
+    }
+
+    /* 2. Chapter Navigation & Stepper Sync */
+    function goToChapter(chapterId) {
+      document.querySelectorAll(".chapter").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(chapterId);
+      if (target) {
+        target.classList.add("active");
+        target.scrollTop = 0;
+      }
+
+      const idx = CHAPTER_ORDER.indexOf(chapterId);
+      document.querySelectorAll(".chapter-dot").forEach((dot, i) => {
+        dot.classList.remove("active", "done");
+        if (i < idx) dot.classList.add("done");
+        if (i === idx) dot.classList.add("active");
+      });
+
+      if (chapterId === "chapter-cake" && !STATE.candleExtinguished) {
+        setTimeout(() => {
+          document.getElementById("modal-mic").classList.add("open");
+        }, 900);
+      } else if (chapterId === "chapter-finale") {
+        spawnConfetti(160);
+      }
+    }
+
+    document.getElementById("btn-begin").addEventListener("click", () => goToChapter("chapter-cake"));
+    document.getElementById("btn-to-envelope").addEventListener("click", () => goToChapter("chapter-letter"));
+    document.getElementById("btn-to-memories").addEventListener("click", () => goToChapter("chapter-gallery"));
+    document.getElementById("btn-to-ending").addEventListener("click", () => goToChapter("chapter-finale"));
+
+    document.getElementById("btn-reveal-secret").addEventListener("click", (e) => {
+      document.getElementById("secret-note").classList.add("visible");
+      e.target.style.display = "none";
+      spawnConfetti(120);
+    });
+
+    /* 3. Interactive Sealed Envelope */
+    const envelopeClosed = document.getElementById("envelope-closed-view");
+    const parchmentScroll = document.getElementById("parchment-scroll");
+
+    document.getElementById("sealed-envelope").addEventListener("click", () => {
+      envelopeClosed.style.display = "none";
+      parchmentScroll.classList.add("opened");
+      const lines = parchmentScroll.querySelectorAll(".letter-line");
+      lines.forEach((line, idx) => {
+        setTimeout(() => line.classList.add("show"), 350 + idx * 650);
+      });
+    });
+
+    /* 4. Real-Time Microphone Candle Blowing */
+    const micModal = document.getElementById("modal-mic");
+    const teaseModal = document.getElementById("modal-tease");
+    const sensorCard = document.getElementById("breath-sensor-card");
+    const sensorFill = document.getElementById("sensor-bar-fill");
+    const hintBadge = document.getElementById("hint-badge");
+
+    document.getElementById("btn-allow-mic").addEventListener("click", async () => {
+      micModal.classList.remove("open");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        activateManualBlow("Aapke browser mein mic support available nahi hai.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          },
+          video: false
+        });
+
+        STATE.micStream = stream;
+        startBreathDetection(stream);
+
+        document.getElementById("cake-title").innerHTML =
+          `Chalo <span class="gold-accent">${CONFIG.herName}</span>, ab apni poori taakat laga do! 😂`;
+        document.getElementById("cake-subtitle").textContent = "Ek baar mein candle bujha paogi?";
+        sensorCard.classList.add("active");
+      } catch (err) {
+        activateManualBlow("Mic permission nahi mili, par aap neeche button se phoonk maar sakti ho! ❤️");
+      }
+    });
+
+    function activateManualBlow(msg) {
+      document.getElementById("cake-title").innerHTML =
+        `Chalo <span class="gold-accent">${CONFIG.herName}</span>, ab apni poori taakat laga do! 😂`;
+      document.getElementById("cake-subtitle").textContent = "Ek baar mein candle bujha paogi?";
+      document.getElementById("fallback-msg").textContent = msg;
+      document.getElementById("fallback-box").style.display = "block";
+    }
+
+    function startBreathDetection(stream) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      STATE.audioCtx = new AudioCtx();
+      const source = STATE.audioCtx.createMediaStreamSource(stream);
+      STATE.analyser = STATE.audioCtx.createAnalyser();
+      STATE.analyser.fftSize = 1024;
+      STATE.analyser.smoothingTimeConstant = 0.45;
+      source.connect(STATE.analyser);
+
+      const freqData = new Uint8Array(STATE.analyser.frequencyBinCount);
+      const timeData = new Uint8Array(STATE.analyser.fftSize);
+      const COOLDOWN_MS = 4500;
+      const readyAt = Date.now() + 850;
+
+      function loop() {
+        if (STATE.candleExtinguished) return;
+        const now = Date.now();
+        if (now < readyAt) {
+          STATE.micAnimId = requestAnimationFrame(loop);
+          return;
+        }
+
+        STATE.analyser.getByteFrequencyData(freqData);
+        STATE.analyser.getByteTimeDomainData(timeData);
+
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) {
+          const norm = (timeData[i] - 128) / 128;
+          sumSq += norm * norm;
+        }
+        const rms = Math.sqrt(sumSq / timeData.length);
+
+        let subBass = 0;
+        for (let i = 1; i <= 12; i++) subBass += freqData[i];
+        subBass /= 12;
+
+        let midVocal = 0;
+        for (let i = 20; i <= 65; i++) midVocal += freqData[i];
+        midVocal /= 46;
+
+        let airHiss = 0;
+        for (let i = 80; i <= 180; i++) airHiss += freqData[i];
+        airHiss /= 101;
+
+        const isSecond = STATE.blowAttempts >= 1;
+        const MIN_RMS = isSecond ? 0.11 : 0.08;
+        const MIN_BASS = isSecond ? 85 : 68;
+        const MIN_HISS = isSecond ? 10 : 6;
+        const REQ_FRAMES = isSecond ? 11 : 8;
+
+        const isBlow =
+          rms > MIN_RMS &&
+          subBass > MIN_BASS &&
+          airHiss > MIN_HISS &&
+          subBass > midVocal * 1.25;
+
+        const targetVal = isSecond ? 105 : 85;
+        sensorFill.style.width = `${Math.min(100, Math.round((subBass / targetVal) * 100))}%`;
+
+        if (!STATE.isProcessingBlow && (now - STATE.lastBlowTime > COOLDOWN_MS)) {
+          if (isBlow) {
+            STATE.sustainFrames++;
+            if (STATE.sustainFrames >= REQ_FRAMES) {
+              STATE.sustainFrames = 0;
+              STATE.lastBlowTime = now;
+              processBlowAttempt();
+            }
+          } else {
+            STATE.sustainFrames = Math.max(0, STATE.sustainFrames - 1);
+          }
+        }
+
+        STATE.micAnimId = requestAnimationFrame(loop);
+      }
+
+      STATE.micAnimId = requestAnimationFrame(loop);
+    }
+
+    document.getElementById("btn-tap-blow").addEventListener("click", () => {
+      if (!STATE.isProcessingBlow && !STATE.candleExtinguished) {
+        processBlowAttempt();
+      }
+    });
+
+    function processBlowAttempt() {
+      STATE.isProcessingBlow = true;
+      STATE.blowAttempts++;
+
+      const flameHolder = document.getElementById("flame-holder");
+      const wisps = document.querySelectorAll(".wisp");
+
+      if (STATE.blowAttempts === 1) {
+        flameHolder.classList.remove("blowing-tease");
+        void flameHolder.offsetWidth;
+        flameHolder.classList.add("blowing-tease");
+
+        wisps.forEach(w => {
+          w.classList.remove("rise");
+          void w.offsetWidth;
+          w.classList.add("rise");
+        });
+
+        spawnSparks(window.innerWidth / 2, window.innerHeight * 0.42, 24);
+
+        setTimeout(() => {
+          teaseModal.classList.add("open");
+        }, 550);
+
+        setTimeout(() => {
+          teaseModal.classList.remove("open");
+          flameHolder.classList.remove("blowing-tease");
+          hintBadge.textContent = "Ek baar aur try karo madam! 😂";
+          document.getElementById("cake-subtitle").textContent = "Ek baar aur try karo madam! 😂";
+          STATE.isProcessingBlow = false;
+        }, 4100);
+
+      } else {
+        STATE.candleExtinguished = true;
+        flameHolder.classList.remove("blowing-tease");
+        flameHolder.classList.add("blown-out");
+        document.getElementById("flame-aura").classList.add("off");
+
+        wisps.forEach(w => {
+          w.classList.remove("rise");
+          void w.offsetWidth;
+          w.classList.add("rise");
+        });
+
+        cleanupMic();
+        sensorCard.classList.remove("active");
+        document.getElementById("fallback-box").style.display = "none";
+
+        spawnSparks(window.innerWidth / 2, window.innerHeight * 0.4, 55);
+        spawnConfetti(180);
+
+        setTimeout(() => {
+          document.getElementById("cake-title").style.display = "none";
+          document.getElementById("cake-subtitle").style.display = "none";
+          document.getElementById("wish-granted-card").style.display = "block";
+        }, 850);
+      }
+    }
+
+    function cleanupMic() {
+      if (STATE.micAnimId) cancelAnimationFrame(STATE.micAnimId);
+      if (STATE.micStream) STATE.micStream.getTracks().forEach(t => t.stop());
+      if (STATE.audioCtx && STATE.audioCtx.state !== "closed") STATE.audioCtx.close().catch(() => {});
+    }
+
+    /* 5. Storybook Memory Carousel */
+    function initCarousel() {
+      const urls = (CONFIG.photos && CONFIG.photos.length) ? CONFIG.photos : FALLBACK_IMAGES;
+      STATE.resolvedPhotos = urls.map((u, i) => ({
+        src: u,
+        fallback: FALLBACK_IMAGES[i % FALLBACK_IMAGES.length],
+        caption: MEMORY_CAPTIONS[i % MEMORY_CAPTIONS.length]
+      }));
+
+      const strip = document.getElementById("thumb-strip");
+      strip.innerHTML = "";
+      STATE.resolvedPhotos.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "thumb-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Memory ${idx + 1}`);
+        dot.addEventListener("click", () => renderSlide(idx));
+        strip.appendChild(dot);
+      });
+
+      renderSlide(0);
+    }
+
+    function renderSlide(index) {
+      const total = STATE.resolvedPhotos.length;
+      STATE.photoIndex = (index + total) % total;
+      const item = STATE.resolvedPhotos[STATE.photoIndex];
+
+      const imgEl = document.getElementById("carousel-img");
+      imgEl.style.opacity = "0";
+      setTimeout(() => {
+        imgEl.onerror = () => { imgEl.src = item.fallback; };
+        imgEl.src = item.src;
+        imgEl.style.opacity = "1";
+      }, 160);
+
+      document.getElementById("carousel-caption").textContent = item.caption;
+      document.querySelectorAll(".thumb-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === STATE.photoIndex);
+      });
+    }
+
+    document.getElementById("btn-prev-photo").addEventListener("click", () => renderSlide(STATE.photoIndex - 1));
+    document.getElementById("btn-next-photo").addEventListener("click", () => renderSlide(STATE.photoIndex + 1));
+
+    document.getElementById("photo-stage").addEventListener("click", () => {
+      const item = STATE.resolvedPhotos[STATE.photoIndex];
+      const zImg = document.getElementById("zoom-img");
+      zImg.onerror = () => { zImg.src = item.fallback; };
+      zImg.src = item.src;
+      document.getElementById("zoom-caption").textContent = item.caption;
+      document.getElementById("modal-zoom").classList.add("open");
+    });
+
+    document.getElementById("btn-close-zoom").addEventListener("click", () => {
+      document.getElementById("modal-zoom").classList.remove("open");
+    });
+
+    /* 6. Ambient Golden Fireflies, Petals & Confetti Canvas */
+    const canvas = document.getElementById("magic-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createAmbientParticles() {
+      particles = [];
+      const count = Math.min(42, Math.floor(window.innerWidth / 16));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.5 + 1,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: -(Math.random() * 0.5 + 0.2),
+          alpha: Math.random() * 0.6 + 0.25,
+          isHeart: Math.random() > 0.72
+        });
+      }
+    }
+
+    function spawnSparks(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1.5;
+        confetti.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: Math.random() * 4 + 2,
+          color: Math.random() > 0.5 ? "#ffe599" : "#ff8fa3",
+          life: 1,
+          decay: 0.025,
+          shape: "circle"
+        });
+      }
+    }
+
+    function spawnConfetti(count) {
+      const palette = ["#ffe599", "#ff8fa3", "#e6be8a", "#ffffff", "#d9386a"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: Math.random() * 3.2 + 1.8,
+          size: Math.random() * 7 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          life: 1,
+          decay: 0.004,
+          shape: Math.random() > 0.45 ? "rect" : "heart"
+        });
+      }
+    }
+
+    function drawHeart(x, y, s, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x - s / 2, y - s / 2, x - s, y + s / 3, x, y + s);
+      ctx.bezierCurveTo(x + s, y + s / 3, x + s / 2, y - s / 2, x, y);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -15) {
+          p.y = canvas.height + 15;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.isHeart) {
+          drawHeart(p.x, p.y, p.r * 3.5, "#ff8fa3", p.alpha * 0.7);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = "#ffe599";
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "#ffe599";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.04;
+        c.life -= c.decay;
+        if (c.life <= 0 || c.y > canvas.height + 30) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        if (c.shape === "heart") {
+          drawHeart(c.x, c.y, c.size, c.color, c.life);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = c.life;
+          ctx.translate(c.x, c.y);
+          ctx.rotate((c.rot || 0) * Math.PI / 180);
+          c.rot = (c.rot || 0) + (c.vRot || 0);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyHerName();
+      initCarousel();
+      createAmbientParticles();
+      animateFX();
+    });
+
+    window.addEventListener("beforeunload", cleanupMic);
+  </script>
+</body>
+</html>
